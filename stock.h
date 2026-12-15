@@ -1,0 +1,38 @@
+#ifndef STOCK_H
+#define STOCK_H
+
+#include <string>
+
+class Stock{
+    public:
+        Stock(std::string symbol, std::string companyName, double priceNow, double priceOpen, double priceClose, double previousClose, double dayHighest, double dayLowest, double volume, double marketCap);
+        std::string getSymbol();
+        std::string getCompanyName();
+        double getPriceNow() const;
+        double getPriceOpen() const;
+        double getPriceClose() const;
+        double getPreviousClose() const;
+        double getDayHighest() const;
+        double getDayLowest() const;
+        double getVolume() const;
+        double getMarketCap() const;
+
+        void updateSymbol(std::string symbol);
+        void updateCompanyName(std::string companyName);
+        void updatePriceNow(double priceNow);
+        void updatePriceOpen(double priceOpen);
+        void updatePriceClose(double priceClose);
+        void updatePreviousClose(double previousClose);
+        void updateVolume(double volume);
+        void updateMarketCap(double marketCap);
+    private:
+        std::string symbol, companyName;
+        double priceNow, priceOpen, priceClose, previousClose, dayHighest, dayLowest, volume, marketCap;
+
+    };
+
+
+
+
+
+#endif
