@@ -5,13 +5,16 @@
 
 class Stock{
     public:
-        Stock(std::string symbol, std::string companyName, double priceNow, double priceOpen, double priceClose, double previousClose, double dayHighest, double dayLowest, double volume, double marketCap);
-        std::string getSymbol();
-        std::string getCompanyName();
+        Stock(std::string symbol, std::string companyName, double priceNow, double priceOpen, double priceClose, double previousClose, 
+            double dayHighest, double dayLowest, double volume, double marketCap);
+        std::string getSymbol() const;
+        std::string getCompanyName() const;
         double getPriceNow() const;
         double getPriceOpen() const;
         double getPriceClose() const;
         double getPreviousClose() const;
+        double getPriceChange() const;
+        double getPriceChangeInPercentage() const;
         double getDayHighest() const;
         double getDayLowest() const;
         double getVolume() const;
