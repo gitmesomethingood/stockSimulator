@@ -1,6 +1,12 @@
 #include "stock.h"
+#include <limits>
 
 // Constructor
+Stock::Stock(std::string symbol, std::string companyName)
+    : symbol(symbol), companyName(companyName), priceNow(0), priceOpen(0), priceClose(0),
+      previousClose(0), dayHighest(std::numeric_limits<double>::lowest()), dayLowest(std::numeric_limits<double>::max()), volume(0), marketCap(0) {}
+
+
 Stock::Stock(std::string symbol, std::string companyName,
              double priceNow, double priceOpen, double priceClose,
              double previousClose, double dayHighest, double dayLowest,
@@ -73,16 +79,26 @@ double Stock::getMarketCap() const {
 
 // Setter functions
 
-void Stock::updateSymbol(std::string symbol) {
-    this->symbol = symbol;
-}
-
 void Stock::updateCompanyName(std::string companyName) {
     this->companyName = companyName;
 }
 
-void Stock::updatePriceNow(double priceNow) {
-    this->priceNow = priceNow;
+bool Stock::updatePriceNow(double priceNow) {
+    bool priceValid = false;
+    if(priceNow <= 0) {
+        return false;
+    }
+    else {
+        this->priceNow = priceNow;
+        if (priceNow > dayHighest) {
+            dayHighest = priceNow;
+        }
+        if (priceNow < dayLowest) {
+            dayLowest = priceNow;
+        }
+        priceValid = true;
+    }
+    return priceValid;
 }
 
 void Stock::updatePriceOpen(double priceOpen) {
@@ -95,6 +111,14 @@ void Stock::updatePriceClose(double priceClose) {
 
 void Stock::updatePreviousClose(double previousClose) {
     this->previousClose = previousClose;
+}
+
+void Stock::updateDayHighest(double dayHighest) {
+    this->dayHighest = dayHighest;
+}
+
+void Stock::updateDayLowest(double dayLowest) {
+    this->dayLowest = dayLowest;
 }
 
 void Stock::updateVolume(double volume) {
